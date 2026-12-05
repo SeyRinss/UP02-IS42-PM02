@@ -17,7 +17,7 @@ namespace GradeApp.Forms
             Text = "Учёт успеваемости — студенты (" + role + ")";
             Size = new System.Drawing.Size(760, 520);
             var top = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, Padding = new Padding(6) };
-            top.Controls.Add(new Label { Text = "Группа:", AutoSize = true, Padding = new System.Drawing.Padding(0, 8, 0, 0) });
+            top.Controls.Add(new Label { Text = "Группа:", AutoSize = true, Padding = new Padding(0, 8, 0, 0) });
             top.Controls.Add(_cbGroup);
             var btnAll = new Button { Text = "Все", Width = 60 };
             btnAll.Click += (s, e) => { _cbGroup.SelectedIndex = -1; LoadStudents(null); };

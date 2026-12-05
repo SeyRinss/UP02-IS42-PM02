@@ -6,6 +6,7 @@
     <RootNamespace>MyComponents</RootNamespace>
     <AssemblyName>MyComponents</AssemblyName>
     <Version>1.0.0.0</Version>
+	<OutputPath>bin\Debug\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />

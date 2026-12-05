@@ -10,17 +10,27 @@ namespace EquipmentReplacement
     /// <summary>Главное окно: ввод исходных данных и вывод оптимального плана замен.</summary>
     public class MainForm : Form
     {
-        private readonly TextBox _txtN = new TextBox { Left = 180, Top = 18, Width = 70, Text = "4" };
-        private readonly TextBox _txtReplace = new TextBox { Left = 180, Top = 48, Width = 70, Text = "5000" };
-        private readonly TextBox _txtInitial = new TextBox { Left = 180, Top = 78, Width = 70, Text = "0" };
-        private readonly TextBox _txtRunning = new TextBox { Left = 180, Top = 108, Width = 250, Text = "1000;1500;2500;4000" };
-        private readonly DataGridView _grid = new DataGridView { Left = 20, Top = 150, Width = 440, Height = 260, ReadOnly = true, AllowUserToAddRows = false };
-        private readonly Label _lblTotal = new Label { Left = 20, Top = 420, AutoSize = true, Font = new Font("Segoe UI", 12, FontStyle.Bold) };
+        private readonly TextBox _txtN = new TextBox { Left = 250, Top = 18, Width = 80, Text = "4" };
+        private readonly TextBox _txtReplace = new TextBox { Left = 250, Top = 48, Width = 80, Text = "5000" };
+        private readonly TextBox _txtInitial = new TextBox { Left = 250, Top = 78, Width = 80, Text = "0" };
+        private readonly TextBox _txtRunning = new TextBox { Left = 250, Top = 108, Width = 270, Text = "1000;1500;2500;4000" };
+        private readonly DataGridView _grid = new DataGridView
+        {
+            Left = 20,
+            Top = 190,
+            Width = 500,
+            Height = 250,
+            ReadOnly = true,
+            AllowUserToAddRows = false,
+            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+        };
+        private readonly Label _lblTotal = new Label { Left = 20, Top = 455, AutoSize = true, Font = new Font("Segoe UI", 12, FontStyle.Bold) };
 
         public MainForm()
         {
             Text = "Задача о замене оборудования";
-            Size = new Size(500, 540);
+            Size = new Size(560, 540);
+            StartPosition = FormStartPosition.CenterScreen;
 
             Action<Label> addLabel = l => Controls.Add(l);
             addLabel(new Label { Text = "Срок планирования N (лет):", Left = 20, Top = 21, AutoSize = true });
@@ -29,7 +39,7 @@ namespace EquipmentReplacement
             addLabel(new Label { Text = "Затраты по возрастам (через ;):", Left = 20, Top = 111, AutoSize = true });
             Controls.AddRange(new Control[] { _txtN, _txtReplace, _txtInitial, _txtRunning });
 
-            var btn = new Button { Text = "Рассчитать оптимальный план", Left = 20, Top = 118 + 30, Width = 250 };
+            var btn = new Button { Text = "Рассчитать оптимальный план", Left = 20, Top = 148, Width = 250, Height = 30 };
             btn.Click += (s, e) => Calculate();
             Controls.Add(btn);
             Controls.Add(_grid);

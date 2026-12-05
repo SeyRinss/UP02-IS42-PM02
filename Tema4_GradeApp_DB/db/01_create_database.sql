@@ -1,18 +1,15 @@
--- =============================================================
--- Тема 4. База данных "Учёт успеваемости" (Microsoft SQL Server)
--- Запускать в SQL Server Management Studio последовательно.
--- =============================================================
 IF DB_ID('StudentsDb') IS NULL
     CREATE DATABASE StudentsDb;
 GO
 USE StudentsDb;
 GO
 
-IF OBJECT_ID('dbo.Groups') IS NOT NULL DROP TABLE dbo.Grades;
-IF OBJECT_ID('dbo.Students') IS NOT NULL DROP TABLE dbo.Students;
-IF OBJECT_ID('dbo.Subjects') IS NOT NULL DROP TABLE dbo.Subjects;
-IF OBJECT_ID('dbo.Groups') IS NOT NULL DROP TABLE dbo.Groups;
-IF OBJECT_ID('dbo.Users') IS NOT NULL DROP TABLE dbo.Users;
+IF OBJECT_ID('dbo.vwGradesFull', 'V') IS NOT NULL DROP VIEW dbo.vwGradesFull;
+IF OBJECT_ID('dbo.Grades', 'U') IS NOT NULL DROP TABLE dbo.Grades;
+IF OBJECT_ID('dbo.Students', 'U') IS NOT NULL DROP TABLE dbo.Students;
+IF OBJECT_ID('dbo.Subjects', 'U') IS NOT NULL DROP TABLE dbo.Subjects;
+IF OBJECT_ID('dbo.Groups', 'U') IS NOT NULL DROP TABLE dbo.Groups;
+IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL DROP TABLE dbo.Users;
 GO
 
 CREATE TABLE dbo.Users (
@@ -20,7 +17,7 @@ CREATE TABLE dbo.Users (
     Login       NVARCHAR(50) NOT NULL UNIQUE,
     Password    NVARCHAR(100) NOT NULL,
     FullName    NVARCHAR(100) NOT NULL,
-    Role        NVARCHAR(20) NOT NULL CHECK (Role IN ('Администратор', 'Преподаватель'))
+    Role        NVARCHAR(20) NOT NULL CHECK (Role IN (N'Администратор', N'Преподаватель'))
 );
 GO
 
@@ -57,19 +54,19 @@ GO
 
 -- Тестовые данные
 INSERT INTO dbo.Users (Login, Password, FullName, Role) VALUES
-    ('admin',  'admin123', 'Администратор системы', 'Администратор'),
-    ('teacher','teach123', 'Гоголев В. Э.', 'Преподаватель');
+    (N'admin',  N'admin123', N'Администратор системы', N'Администратор'),
+    (N'teacher',N'teach123', N'Гоголев В. Э.', N'Преподаватель');
 
-INSERT INTO dbo.Groups (Name) VALUES ('ИС-41'), ('ИС-42');
+INSERT INTO dbo.Groups (Name) VALUES (N'ИС-41'), (N'ИС-42');
 
 INSERT INTO dbo.Students (GroupId, LastName, FirstName, BirthDate) VALUES
-    (1, 'Иванов',  'Пётр',   '2005-03-12'),
-    (1, 'Смирнова','Анна',   '2005-07-01'),
-    (2, 'Кузнецов','Илья',   '2004-11-23'),
-    (2, 'Орлова',  'Мария',  '2005-01-15');
+    (1, N'Иванов',  N'Пётр',   '2005-03-12'),
+    (1, N'Смирнова',N'Анна',   '2005-07-01'),
+    (2, N'Кузнецов',N'Илья',   '2004-11-23'),
+    (2, N'Орлова',  N'Мария',  '2005-01-15');
 
 INSERT INTO dbo.Subjects (Name) VALUES
-    ('Программирование'), ('Базы данных'), ('Архитектура ЭВМ');
+    (N'Программирование'), (N'Базы данных'), (N'Архитектура ЭВМ');
 
 INSERT INTO dbo.Grades (StudentId, SubjectId, GradeValue, GradeDate) VALUES
     (1, 1, 5, '2026-10-10'), (1, 2, 4, '2026-10-12'), (2, 1, 4, '2026-10-10'),
@@ -77,7 +74,7 @@ INSERT INTO dbo.Grades (StudentId, SubjectId, GradeValue, GradeDate) VALUES
 GO
 
 CREATE VIEW dbo.vwGradesFull AS
-SELECT g.Id, s.LastName + ' ' + s.FirstName AS Student,
+SELECT g.Id, s.LastName + N' ' + s.FirstName AS Student,
        gr.Name AS GroupName, sub.Name AS Subject,
        g.GradeValue, g.GradeDate
 FROM dbo.Grades g
@@ -85,4 +82,4 @@ JOIN dbo.Students s ON s.Id = g.StudentId
 JOIN dbo.Groups gr  ON gr.Id = s.GroupId
 JOIN dbo.Subjects sub ON sub.Id = g.SubjectId;
 GO
-PRINT 'База данных StudentsDb создана и заполнена.';
+PRINT N'База данных StudentsDb создана и заполнена.';

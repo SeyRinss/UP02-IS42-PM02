@@ -50,16 +50,15 @@ namespace GraphPathFinder
             top.Controls.Add(btnLoad);
 
             var left = new Panel { Dock = DockStyle.Fill, Padding = new Padding(8) };
-            _grid = new DataGridView { Dock = DockStyle.Fill, AllowUserToAddRows = false, RowHeadersVisible = false };
+            _grid = new DataGridView { Dock = DockStyle.Fill, AllowUserToAddRows = false, RowHeadersVisible = true, RowHeadersWidth = 55 };
             left.Controls.Add(_grid);
 
             var right = new Panel { Dock = DockStyle.Right, Width = 470, Padding = new Padding(8) };
-            _lstResult = new ListBox { Dock = DockStyle.Top, Height = 340, Font = new Font("Consolas", 10) };
+            _lstResult = new ListBox { Dock = DockStyle.Top, Height = 230, Font = new Font("Consolas", 10) };
             _panel = new Panel { Dock = DockStyle.Fill };
             _panel.Paint += Panel_Paint;
             right.Controls.Add(_panel);
             right.Controls.Add(_lstResult);
-            right.Controls.SetChildIndex(_panel, 1);
 
             Controls.Add(left);
             Controls.Add(right);

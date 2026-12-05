@@ -4,6 +4,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <RootNamespace>GradeApp</RootNamespace>
+	<OutputPath>bin\Debug\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -13,7 +14,7 @@
     <Reference Include="System.Configuration" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="App.config" />
+	<None Include="App.config"/>
     <Compile Include="DAL\Database.cs" />
     <Compile Include="Forms\LoginForm.cs" />
     <Compile Include="Forms\StudentsForm.cs" />

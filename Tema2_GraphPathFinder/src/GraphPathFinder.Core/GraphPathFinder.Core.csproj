@@ -3,6 +3,7 @@
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+	<OutputPath>bin\Debug\</OutputPath>
     <RootNamespace>GraphPathFinder.Core</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
