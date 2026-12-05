@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <RootNamespace>MyComponents</RootNamespace>
+    <AssemblyName>MyComponents</AssemblyName>
+    <Version>1.0.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Validation\Validator.cs" />
+    <Compile Include="Formatting\Formatter.cs" />
+    <Compile Include="Logging\Logger.cs" />
+    <Compile Include="Controls\LabeledTextBox.cs" />
+    <Compile Include="Controls\SimpleBarChart.cs" />
+    <Compile Include="Controls\ConfirmHelper.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
